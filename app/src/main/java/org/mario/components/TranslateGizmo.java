@@ -1,0 +1,24 @@
+package org.mario.components;
+
+import org.mario.jade.MouseListener;
+import org.mario.editor.PropertiesWindow;
+
+public class TranslateGizmo extends Gizmo {
+  
+  public TranslateGizmo(Sprite arrowSprite, PropertiesWindow propertiesWindow) {
+    super(arrowSprite, propertiesWindow);
+  }
+
+  @Override
+  public void editorUpdate(float dt) {
+    if (activeGameObject != null) {
+      if      (xAxisActive && !yAxisActive) {
+        activeGameObject.transform.position.x -= MouseListener.getWorldX();
+      }
+      else if (yAxisActive) {
+        activeGameObject.transform.position.y -= MouseListener.getWorldY();
+      }
+    }
+    super.editorUpdate(dt);
+  }
+}
